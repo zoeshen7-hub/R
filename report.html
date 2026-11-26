@@ -37,10 +37,6 @@
                 <input type="text" id="stationNumber" placeholder="例如：0123" maxlength="4" pattern="\d{4}" title="請輸入4位數字編號" required oninput="this.value=this.value.replace(/\D/g,'')">
             </div>
             <div class="form-group">
-                <label>回報人姓名 / 職稱</label>
-                <input type="text" id="reporterName" placeholder="例如：王小明（主任管理員）" required>
-            </div>
-            <div class="form-group">
                 <label>短缺項目與數量說明</label>
                 <textarea id="details" placeholder="例如：印泥少 2 個、封條少 1 張..." required></textarea>
             </div>
@@ -66,7 +62,7 @@
 
             const data = {
                 action: "report",
-                displayName: document.getElementById('reporterName').value,
+                displayName: "未填寫",
                 stationNumber: stationNum,
                 reportType: "選務工具短缺",
                 details: document.getElementById('details').value
@@ -93,7 +89,6 @@
             btn.className = "success-btn";
             btn.innerHTML = "🎉 短缺回報已送出！<br><span style='font-size:14px; font-weight:normal;'>請直接關閉此網頁即可</span>";
             document.getElementById('stationNumber').disabled = true;
-            document.getElementById('reporterName').disabled = true;
             document.getElementById('details').disabled = true;
         }
     </script>
